@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENZ AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090612;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px;
+  background: #160d27;
+  border-bottom: 1px solid #6030a0;
+  text-align: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #c58aff;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #bda5d9;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.welcome {
+  padding: 24px;
+  background: linear-gradient(135deg,#32105b,#110a20);
+  border: 1px solid #7536bd;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.welcome h2 {
+  color: #d7aaff;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #d2c2e5;
+  line-height: 1.5;
+}
+
+.section-title {
+  margin: 22px 0 14px;
+  color: #d7aaff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.card {
+  background: #181126;
+  border: 1px solid #442467;
+  border-radius: 16px;
+  padding: 20px 12px;
+  cursor: pointer;
+  min-height: 125px;
+  transition: .2s;
+}
+
+.card:active {
+  transform: scale(.96);
+  background: #35204e;
+}
+
+.card .emoji {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #d7aaff;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: #b6a5c9;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.panel {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  background: #181126;
+  border: 1px solid #7536bd;
+  border-radius: 16px;
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel h2 {
+  color: #d7aaff;
+  margin-bottom: 12px;
+}
+
+textarea, select, input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #68408c;
+  border-radius: 10px;
+  background: #0e0918;
+  color: white;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  background: linear-gradient(135deg,#8b35d6,#5420a0);
+  color: white;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.result {
+  margin-top: 15px;
+  padding: 14px;
+  background: #0d0815;
+  border-radius: 10px;
+  color: #d8c5ed;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  color: #9d88b4;
+  padding: 30px 10px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GENZ AI</div>
+  <p>YOUR WORLD. YOUR AI.</p>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <h2>Karibu GENZ AI ✨</h2>
+    <p>Jukwaa lako la ubunifu na akili bandia. Chat, tengeneza picha, video na hadithi zako.</p>
+  </div>
+
+  <h3 class="section-title">AI TOOLS</h3>
+
+  <div class="grid">
+
+    <div class="card" onclick="openPanel('chat')">
+      <div class="emoji">💬</div>
+      <h3>Chat AI</h3>
+      <p>Ongea na AI yako.</p>
+    </div>
+
+    <div class="card" onclick="openPanel('image')">
+      <div class="emoji">🎨</div>
+      <h3>AI Image</h3>
+      <p>Tengeneza picha kwa maelekezo.</p>
+    </div>
+
+    <div class="card" onclick="openPanel('video')">
+      <div class="emoji">🎬</div>
+      <h3>AI Video</h3>
+      <p>Tengeneza video zako.</p>
+    </div>
+
+    <div class="card" onclick="openPanel('stories')">
+      <div class="emoji">🎭</div>
+      <h3>AI Video Stories</h3>
+      <p>Katuni na watu halisi.</p>
+    </div>
+
+    <div class="card" onclick="openPanel('voice')">
+      <div class="emoji">🎙️</div>
+      <h3>Voice AI</h3>
+      <p>Ongea kwa sauti.</p>
+    </div>
+
+    <div class="card" onclick="openPanel('about')">
+      <div class="emoji">🌍</div>
+      <h3>About GENZ</h3>
+      <p>Kuhusu huduma zetu.</p>
+    </div>
+
+  </div>
+
+  <div id="chat" class="panel">
+    <h2>💬 Chat AI</h2>
+    <textarea id="chatInput" placeholder="Andika swali lako hapa..."></textarea>
+    <button onclick="sendChat()">Tuma ujumbe</button>
+    <div id="chatResult" class="result">AI yako itajibu hapa baada ya kuunganisha huduma ya AI.</div>
+  </div>
+
+  <div id="image" class="panel">
+    <h2>🎨 AI Image Generator</h2>
+    <textarea placeholder="Eleza picha unayotaka kutengeneza..."></textarea>
+    <button onclick="alert('Image AI API bado haijaunganishwa.')">Tengeneza picha</button>
+    <div class="result">Hapa ndipo picha zako zitaonekana.</div>
+  </div>
+
+  <div id="video" class="panel">
+    <h2>🎬 AI Video Generator</h2>
+    <textarea placeholder="Eleza video unayotaka..."></textarea>
+    <button onclick="alert('Video AI API bado haijaunganishwa.')">Tengeneza video</button>
+    <div class="result">Video zako zitaonekana hapa.</div>
+  </div>
+
+  <div id="stories" class="panel">
+    <h2>🎭 AI Video Stories</h2>
+    <textarea placeholder="Andika hadithi yako hapa..."></textarea>
+
+    <select id="storyStyle">
+      <option value="Cartoon">3D Cartoon</option>
+      <option value="Anime">Anime</option>
+      <option value="Realistic">Realistic - Watu halisi</option>
+    </select>
+
+    <select>
+      <option>Kiswahili</option>
+      <option>English</option>
+    </select>
+
+    <button onclick="alert('Story AI API bado haijaunganishwa.')">Tengeneza hadithi</button>
+    <div class="result">Hadithi na video zako zitaonekana hapa.</div>
+  </div>
+
+  <div id="voice" class="panel">
+    <h2>🎙️ Voice AI</h2>
+    <p>Jaribu kusikiliza maandishi kwa sauti.</p>
+    <textarea id="voiceText" placeholder="Andika maandishi hapa..."></textarea>
+    <button onclick="speakText()">Sikiliza</button>
+  </div>
+
+  <div id="about" class="panel">
+    <h2>🌍 Kuhusu GENZ AI</h2>
+    <p>GENZ AI ni jukwaa la Chat AI, ubunifu wa picha, video, hadithi na sauti.</p>
+  </div>
+
+</div>
+
+<footer>
+  GENZ AI © 2026<br>
+  YOUR WORLD. YOUR AI.
+</footer>
+
+<script>
+function openPanel(id) {
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+function sendChat() {
+  const message = document.getElementById('chatInput').value.trim();
+
+  if (!message) {
+    alert('Andika ujumbe kwanza.');
+    return;
+  }
+
+  document.getElementById('chatResult').textContent =
+    'Chat AI bado inahitaji kuunganishwa na AI API. Ujumbe wako: ' + message;
+}
+
+function speakText() {
+  const text = document.getElementById('voiceText').value;
+
+  if (!text) {
+    alert('Andika maandishi kwanza.');
+    return;
+  }
+
+  if (!('speechSynthesis' in window)) {
+    alert('Simu hii haitumii huduma ya kusoma maandishi kwa sauti.');
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'sw-TZ';
+  speech.rate = 1;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
